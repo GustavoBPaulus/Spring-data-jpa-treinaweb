@@ -1,5 +1,6 @@
 package br.com.treinaweb.twprojects.web.employees.dtos;
 
+import br.com.treinaweb.twprojects.core.validations.Age;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -34,6 +35,7 @@ public class EmployeeForm {
     @Past
     @NotNull
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @Age(min = 18, max = 100) //validação própria
     private LocalDate birthDate;
 
     @NotNull

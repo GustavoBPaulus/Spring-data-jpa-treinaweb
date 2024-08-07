@@ -1,6 +1,7 @@
 package br.com.treinaweb.twprojects.web.employees.dtos;
 
 import br.com.treinaweb.twprojects.core.validations.Age;
+import br.com.treinaweb.twprojects.core.validations.ResignationDateGratherThanHireDate;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -16,6 +17,7 @@ import java.time.LocalDate;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@ResignationDateGratherThanHireDate
 public class EmployeeForm {
     @NotEmpty
     @Size(min = 3, max = 100)

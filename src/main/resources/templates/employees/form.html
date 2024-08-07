@@ -12,7 +12,11 @@
         <div class="card-body">
 
           <form method="post" th:object="${employeeForm}">
+            <!-- SE FOSSE PEGAR VALIDAÇÕES GLOBAIS DA CLASSE PEGARIA DESSA MAENEIRA -->
+            <ul>
+              <li class="text-danger" th:each="error : ${#fields.errors('name')}" th:text="${error}"></li>
 
+            </ul>
             <fieldset>
               <legend>Dados Pessoais</legend>
               

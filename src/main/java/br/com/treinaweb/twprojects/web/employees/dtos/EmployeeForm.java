@@ -1,7 +1,8 @@
 package br.com.treinaweb.twprojects.web.employees.dtos;
 
-import br.com.treinaweb.twprojects.core.validations.Age;
-import br.com.treinaweb.twprojects.core.validations.ResignationDateGratherThanHireDate;
+import br.com.treinaweb.twprojects.core.validators.Age;
+import br.com.treinaweb.twprojects.core.validators.Comparison;
+import br.com.treinaweb.twprojects.core.validators.FieldsComparison;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -17,7 +18,13 @@ import java.time.LocalDate;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@ResignationDateGratherThanHireDate
+@FieldsComparison(
+        field = "hireDate",
+        fieldToCompare = "resignationDate",
+        comparison = Comparison.LESS_THAN,
+        message = "a data de demissão deve ser maior que a data de contratação",
+        fieldError = "resignationDate"
+)
 public class EmployeeForm {
     @NotEmpty
     @Size(min = 3, max = 100)

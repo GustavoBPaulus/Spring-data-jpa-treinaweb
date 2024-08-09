@@ -3,24 +3,56 @@ package br.com.treinaweb.twprojects.core.validators;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import org.springframework.beans.BeanUtils;
-
+@SuppressWarnings("unchecked")
 public class FieldsComparisonValidator implements ConstraintValidator<FieldsComparison, Object> {
     String field;
     String fieldToCompare;
     String fieldError;
     private Comparison comparison;
-
+    private String message;
 
     @Override
     public boolean isValid(Object value, ConstraintValidatorContext constraintValidatorContext) {
         if(value == null)
             return true;
+        constraintValidatorContext.disableDefaultConstraintViolation();
+        constraintValidatorContext.buildConstraintViolationWithTemplate(message)
+                .addPropertyNode(fieldError)
+                .addConstraintViolation();
+
         var field1 = BeanUtils.getPropertyDescriptor(value.getClass(), field);
         var field2 = BeanUtils.getPropertyDescriptor(value.getClass(), fieldToCompare);
         if (field1 == null || field2 == null)
             throw new IllegalArgumentException("Os campos devem existir na classe");
         //parou nos 13 minutos do vídeo
-        var value1
+        try {
+            var value1 = field1.getReadMethod().invoke(value);
+            var value2 = field2.getReadMethod().invoke(value);
+            if(value1 instanceof Comparable || value2 instanceof Comparable){
+                throw new IllegalArgumentException("Os campos devem implementar a interface comparable");
+            }if (value1.getClass() != value2.getClass()){
+                throw new IllegalArgumentException("Os campos devem ser do mesmo tipo");
+            }
+             var comparable1 = (Comparable<Object>)value1;
+            var comparable2 = (Comparable<Object>)value2;
+            var comparsionResult = comparable1.compareTo(comparable2);
+            switch (comparison){
+                case GREATER_THAN:
+                    return comparsionResult > 0;
+                case GREATER_THAN_OR_EQUAL_TO:
+                    return comparsionResult >= 0;
+                    case LESS_THAN:
+                        return comparsionResult < 0;
+                        case LESS_THAN_OR_EQUAL_TO:
+                            return comparsionResult <= 0;
+                default:
+                    return comparsionResult == 0;
+            }
+
+
+        }catch (ReflectiveOperationException reflectiveOperationException){
+            throw new IllegalArgumentException("Os campos devem ser acessíveis");
+        }
 
     }
 

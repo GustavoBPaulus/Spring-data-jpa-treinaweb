@@ -1,5 +1,6 @@
 package br.com.treinaweb.twprojects.web.clients.dtos;
 
+import br.com.treinaweb.twprojects.core.validators.ClientEmailUnique;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -17,6 +18,7 @@ public class ClientForm {
     @Email
     @NotBlank
     @Size(max = 255)
+    @ClientEmailUnique
     private String email;
     @NotEmpty
     @Size(min=15, max = 15)

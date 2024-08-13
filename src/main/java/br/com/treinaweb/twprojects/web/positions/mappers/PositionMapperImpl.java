@@ -3,9 +3,11 @@ package br.com.treinaweb.twprojects.web.positions.mappers;
 import br.com.treinaweb.twprojects.core.models.Position;
 import br.com.treinaweb.twprojects.web.positions.dtos.PositionForm;
 import br.com.treinaweb.twprojects.web.positions.dtos.PositionListItem;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
+@ConditionalOnProperty(name = "br.com.treinaweb.twprojects.mappers.provider", havingValue = "local")
 public class PositionMapperImpl implements PositionMapper{
 
 

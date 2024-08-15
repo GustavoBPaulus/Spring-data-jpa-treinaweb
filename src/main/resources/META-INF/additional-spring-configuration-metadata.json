@@ -1,0 +1,8 @@
+{
+  "properties": [
+    {
+      "name": "br.com.treinaweb.twprojects.mappers.provider",
+      "type": "br.com.treinaweb.twprojects.config.MapperProviders",
+      "description": "Implementação para ser utilizada para a camada mapper"
+  }
+] }

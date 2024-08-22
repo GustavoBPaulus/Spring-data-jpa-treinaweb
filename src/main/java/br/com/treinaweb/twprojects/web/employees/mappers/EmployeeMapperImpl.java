@@ -10,10 +10,12 @@ import br.com.treinaweb.twprojects.web.employees.dtos.EmployeeListItem;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
+@ConditionalOnProperty(name = "br.com.treinaweb.twprojects.mappers.provider", havingValue = "local")
 public class EmployeeMapperImpl implements EmployeeMapper{
    private final AddressMapper addressMapper;
    private final PositionRepository positionRepository;

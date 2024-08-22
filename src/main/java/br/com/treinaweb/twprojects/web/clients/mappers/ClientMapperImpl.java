@@ -4,9 +4,10 @@ import br.com.treinaweb.twprojects.core.models.Client;
 import br.com.treinaweb.twprojects.core.utils.StringUtils;
 import br.com.treinaweb.twprojects.web.clients.dtos.ClientForm;
 import br.com.treinaweb.twprojects.web.clients.dtos.ClientListItem;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
-@Component
+@Component@ConditionalOnProperty(name = "br.com.treinaweb.twprojects.mappers.provider", havingValue = "local")
 public class ClientMapperImpl implements ClientMapper{
     @Override
     public Client toClient(ClientForm clientForm) {

@@ -10,10 +10,12 @@ import br.com.treinaweb.twprojects.web.projects.dtos.ProjectDetails;
 import br.com.treinaweb.twprojects.web.projects.dtos.ProjectForm;
 import br.com.treinaweb.twprojects.web.projects.dtos.ProjectListItem;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
+@ConditionalOnProperty(name = "br.com.treinaweb.twprojects.mappers.provider", havingValue = "local")
 public class ProjectMapperImpl implements ProjectMapper{
  private final ProjectTeamMapper projectTeamMapper;
  private final EmployeeRepository employeeRepository;

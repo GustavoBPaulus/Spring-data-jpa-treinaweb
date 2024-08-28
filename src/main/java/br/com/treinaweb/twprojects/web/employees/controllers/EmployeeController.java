@@ -1,5 +1,6 @@
 package br.com.treinaweb.twprojects.web.employees.controllers;
 
+import br.com.treinaweb.twprojects.config.PasswordEncoderConfig;
 import br.com.treinaweb.twprojects.core.exceptions.EmployeeNotFoundException;
 import br.com.treinaweb.twprojects.core.models.Employee;
 import br.com.treinaweb.twprojects.core.repositories.EmployeeRepository;
@@ -10,6 +11,7 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,6 +30,7 @@ public class EmployeeController {
     private final EmployeeRepository employeeRepository;
     private final EmployeeMapper employeeMapper;
     private final PositionRepository positionRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @GetMapping
     public ModelAndView index(){
@@ -68,6 +71,8 @@ public class EmployeeController {
             return "employees/form";
         }
         var employee = employeeMapper.toEmployee(employeeForm);
+        var passwordHash = passwordEncoder.encode("change-me");
+        employee.setPassword(passwordHash);
         employeeRepository.save(employee);
         return "redirect:/employees";
     }
@@ -94,7 +99,7 @@ public class EmployeeController {
                 .orElseThrow(EmployeeNotFoundException :: new);
         var employeeData = employeeMapper.toEmployee(employeeForm);
         //copiar o conteúdo de employeeData para employee, ignorando a propriedade id que é nula no employee form e a propriedade addres
-        BeanUtils.copyProperties(employeeData, employee, "id");
+        BeanUtils.copyProperties(employeeData, employee, "id", "password");
 
         employeeRepository.save(employee);
         return "redirect:/employees";

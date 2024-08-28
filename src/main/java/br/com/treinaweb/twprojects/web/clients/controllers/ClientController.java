@@ -6,6 +6,7 @@ import br.com.treinaweb.twprojects.web.clients.dtos.ClientForm;
 import br.com.treinaweb.twprojects.web.clients.mappers.ClientMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -34,7 +35,7 @@ public class ClientController {
         var model = Map.of("clients", clients);
         return new ModelAndView("clients/index", model);
     }
-
+  //  @PreAuthorize("hasAuthority('ADMIN')") se fosse utilizar o PreAuthorize
     @GetMapping("/create")
     public ModelAndView create() {
         var model = Map.of(
@@ -43,7 +44,7 @@ public class ClientController {
         );
         return new ModelAndView("clients/form", model);
     }
-
+   // @PreAuthorize("hasAuthority('ADMIN')")
     @PostMapping("/create")
     public String create(@Valid ClientForm clientForm, BindingResult result, Model model) {
         if(result.hasErrors()) {

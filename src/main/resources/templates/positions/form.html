@@ -12,6 +12,7 @@
         <div class="card-body">
           
           <form method="post" th:object="${positionForm}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 
             <div class="form-group">
               <label for="name">Nome*</label>

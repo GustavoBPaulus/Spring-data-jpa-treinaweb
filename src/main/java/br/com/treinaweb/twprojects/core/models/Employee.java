@@ -2,6 +2,7 @@ package br.com.treinaweb.twprojects.core.models;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -43,5 +44,8 @@ public class Employee {
 
     @ManyToMany(mappedBy = "team")
     private List<Project> projects;
+
+    @Column(nullable = false)
+    private String password;
 
 }

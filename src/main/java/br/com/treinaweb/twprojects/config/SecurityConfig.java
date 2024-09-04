@@ -1,6 +1,8 @@
 package br.com.treinaweb.twprojects.config;
 
 import br.com.treinaweb.twprojects.core.services.auth.Authority;
+import jakarta.security.auth.message.config.AuthConfig;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -12,9 +14,12 @@ import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 //permite configurar as permissões nos controllers
 //@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
+    private final AuthConfigProperties authConfigProperties;
+
     private static final String[] ADMIN_MATCHERS ={
             "*/create", "*/edit/**", "*/delete/**"
           /*
@@ -61,6 +66,12 @@ public class SecurityConfig {
 
                             .logoutSuccessUrl("/auth/login");
                 })
+                .rememberMe(customizer -> customizer
+                        .key(authConfigProperties.getRemememberMeToken())
+                        .tokenValiditySeconds(authConfigProperties.getRememberMeValiditySeconds())
+
+                )
+
                 .build();
     }
     @Bean

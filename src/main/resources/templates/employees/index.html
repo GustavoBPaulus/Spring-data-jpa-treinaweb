@@ -7,7 +7,7 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">Listagem de Funcionários</div>
-            <div class="card-tools">
+            <div class="card-tools" sec:authorize="hasAuthority('ADMIN')">
               <a
                 th:href="@{/employees/create}"
                 class="btn btn-sm btn-primary"
@@ -49,14 +49,14 @@
                     <a
                       th:href="@{/employees/edit/{id} (id=${employee.id})}"
                       class="btn btn-sm btn-primary"
-                      role="button"
+                      role="button" sec:authorize="hasAuthority('ADMIN')"
                     >
                       Editar
                     </a>
                     <a
                       th:href="@{/employees/delete/{id} (id=${employee.id})}"
                       class="btn btn-sm btn-danger"
-                      role="button"
+                      role="button" sec:authorize="hasAuthority('ADMIN')"
                       onclick="return confirm('Tem certeza que deseja excluir?');"
                     >
                       Excluir
